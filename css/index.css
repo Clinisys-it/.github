@@ -1,0 +1,470 @@
+/* ==========================================================================
+   INDEX PAGE - SUPPLEMENTAL STYLES
+   Extends style.css with index-specific component styles
+   ========================================================================== */
+
+/* ==========================================================================
+   NAV OVERLAY (mobile backdrop)
+   ========================================================================== */
+.nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 42, 55, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.nav-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+/* ======= Logo ======= */
+.logo-img {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
+.logo-fallback {
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ======= Nav toggle animation ======= */
+.nav-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ======= Hero ======= */
+.hero {
+  background: linear-gradient(160deg, var(--color-bg) 0%, rgba(111,191,149,0.04) 100%);
+}
+
+/* Hero Mockup bar chart */
+.mockup-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 50px;
+  padding: 4px 0;
+}
+
+.mockup-bar {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  min-height: 8px;
+  transition: height 0.3s ease;
+}
+
+.mockup-synced {
+  font-size: 0.5625rem;
+  color: var(--color-success);
+  font-weight: 500;
+  margin-left: 0.25rem;
+}
+
+.mockup-log-branch { font-weight: 600; font-size: 0.6875rem; }
+.mockup-log-action  { color: var(--color-gray-500); font-size: 0.6875rem; }
+.mockup-log-status  { color: var(--color-success); font-weight: 600; font-size: 0.6875rem; }
+
+/* ======= Problem section layout ======= */
+.problem-grid-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+@media (max-width: 991px) {
+  .problem-grid-wrapper {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.problem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.problem-card {
+  border-left: 3px solid rgba(180, 85, 58, 0.2);
+  padding: 1.75rem;
+}
+
+.problem-card:hover {
+  border-left-color: var(--color-alert);
+}
+
+.problem-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.problem-icon-wrapper {
+  width: 38px;
+  height: 38px;
+  background-color: rgba(180, 85, 58, 0.08);
+  color: var(--color-alert);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.problem-card h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.problem-card p {
+  font-size: 0.9375rem;
+  color: var(--color-gray-700);
+  line-height: 1.55;
+}
+
+/* Visual Comparison */
+.problem-visual-comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.comparison-box {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-card-border);
+  border-radius: 6px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px var(--color-card-shadow);
+  transition: var(--transition-smooth);
+}
+
+.comparison-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(31, 42, 55, 0.06);
+}
+
+.comparison-box.excel-fail  { border-left: 4px solid var(--color-alert); }
+.comparison-box.clinisys-success { border-left: 4px solid var(--color-success); }
+
+.comparison-badge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-family: var(--font-headings);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  margin-bottom: 0.75rem;
+}
+
+.excel-fail .comparison-badge {
+  background-color: rgba(180, 85, 58, 0.1);
+  color: var(--color-alert);
+}
+
+.clinisys-success .comparison-badge {
+  background-color: rgba(62, 138, 99, 0.1);
+  color: var(--color-success);
+}
+
+.comparison-title {
+  font-family: var(--font-headings);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.mock-excel-table {
+  width: 100%;
+  font-family: monospace;
+  font-size: 0.6875rem;
+  border-collapse: collapse;
+  color: var(--color-gray-700);
+}
+
+.mock-excel-table th,
+.mock-excel-table td {
+  border: 1px solid var(--color-gray-200);
+  padding: 0.3rem 0.5rem;
+  text-align: left;
+}
+
+.mock-excel-table th {
+  background-color: var(--color-gray-50);
+  font-weight: 700;
+}
+
+.excel-error-cell {
+  background-color: rgba(180, 85, 58, 0.07);
+  color: var(--color-alert);
+  font-weight: 700;
+}
+
+.mock-ledger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mock-ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 4px;
+  background-color: var(--color-gray-50);
+  border: 1px solid rgba(62, 138, 99, 0.1);
+}
+
+.mock-ledger-branch  { font-weight: 700; }
+.mock-ledger-details { color: var(--color-gray-700); }
+.mock-ledger-status  { color: var(--color-success); font-weight: 700; }
+
+/* ======= Simplicity check list ======= */
+.simplicity-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.simplicity-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.simplicity-check-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(62, 138, 99, 0.1);
+  color: var(--color-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* ======= Demo Form ======= */
+.demo-form {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: left;
+}
+
+.demo-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 560px) {
+  .demo-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-gray-700);
+}
+
+.form-group input,
+.form-group textarea {
+  background: var(--color-white);
+  border: 1px solid var(--color-card-border);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(111, 191, 149, 0.15);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--color-gray-300);
+}
+
+/* ======= Testimonial avatar (initials) ======= */
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+/* ======= Page breakpoints global ======= */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .final-cta-title {
+    font-size: 1.875rem;
+  }
+
+  .trustbar-logos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .footer-legal-links {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .pricing-badge {
+    white-space: nowrap;
+  }
+}
+
+/* ======= Print / Accessibility ======= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ======= Issue section professional layout pass ======= */
+.problem {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.58), rgba(247,245,244,0.96)),
+    radial-gradient(circle at 18% 14%, rgba(180,85,58,0.08), transparent 28%),
+    radial-gradient(circle at 84% 78%, rgba(111,191,149,0.12), transparent 32%);
+}
+
+.problem .section-header, .solution .section-header {
+  max-width: 860px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.problem-grid-wrapper {
+  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.problem-list {
+  height: 100%;
+}
+
+.problem-card {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left-width: 0;
+  border-top: 3px solid rgba(180, 85, 58, 0.2);
+  box-shadow: 0 10px 28px rgba(31,42,55,0.04);
+}
+
+.problem-card:hover {
+  border-top-color: var(--color-alert);
+}
+
+.problem-visual-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-content: stretch;
+}
+
+.comparison-box {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mock-ledger-list,
+.mock-excel-table {
+  margin-top: 0.5rem;
+}
+
+.problem-signal-grid {
+  grid-column: 1 / -1;
+  gap: 1rem;
+}
+
+.problem-signal-card {
+  min-height: 128px;
+  justify-content: center;
+}
+
+@media (max-width: 991px) {
+  .problem-grid-wrapper,
+  .problem-visual-comparison {
+    grid-template-columns: 1fr;
+  }
+
+  .problem-card {
+    flex: initial;
+  }
+
+  .problem-signal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .problem .section-header {
+    text-align: left;
+  }
+
+  .problem-signal-grid {
+    grid-template-columns: 1fr;
+  }
+}
