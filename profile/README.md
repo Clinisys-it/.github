@@ -25,6 +25,6 @@ Manual spreadsheets and disconnected branch updates make it hard for clinic owne
 
 ## Connect
 
-- Website: https://clinisys-io.github.io/org-github-profile
-- LinkedIn: https://linkedin.com/company/clinisys
-- Contact: hello@clinisys.io
+- Website: https://clinisys-it.github.io/.github/
+- LinkedIn: https://www.linkedin.com/company/clinisys-it/
+- Contact: ahmedjoseph11@gmail.com
